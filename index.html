@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banda Marcial – I.E. Misael Pastrana Borrero</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --verde-oscuro:#0d3d0d;
+  --verde:#1a6b1a;
+  --verde-claro:#2e9b2e;
+  --dorado:#c8a415;
+  --dorado-claro:#f0c830;
+  --dorado-palido:#fdf3c0;
+  --crema:#faf7ee;
+  --blanco:#ffffff;
+  --gris-claro:#f4f2eb;
+  --gris:#e8e4d8;
+  --texto:#1a1a0e;
+  --texto-suave:#4a4a30;
+  --sombra:0 4px 24px rgba(13,61,13,0.13);
+  --sombra-hover:0 8px 32px rgba(13,61,13,0.22);
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--crema);
+  color:var(--texto);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ─── ANIMACIONES ─── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,164,21,.45)}50%{box-shadow:0 0 0 8px rgba(200,164,21,0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes notaFlota{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes rotar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes entradaTarjeta{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes brilloDorado{0%,100%{box-shadow:0 0 0 2px var(--dorado)}50%{box-shadow:0 0 12px 4px var(--dorado-claro)}}
+
+.animate-in{animation:fadeIn .5s cubic-bezier(.22,1,.36,1) both}
+.slide-in{animation:slideIn .45s cubic-bezier(.22,1,.36,1) both}
+.scale-in{animation:scaleIn .4s cubic-bezier(.22,1,.36,1) both}
+
+/* ─── HEADER ─── */
+.header{
+  background:linear-gradient(160deg,var(--verde-oscuro) 0%,var(--verde) 60%,#0d4f0d 100%);
+  border-bottom:3px solid var(--dorado);
+  padding:0;
+  position:sticky;top:0;z-index:50;
+}
+.header-inner{
+  max-width:960px;margin:0 auto;
+  padding:14px 20px;
+  display:flex;align-items:center;gap:16px;
+}
+.escudo-wrap{position:relative;flex-shrink:0}
+.escudo-svg{width:56px;height:56px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.header-texto h1{
+  font-family:'Cinzel',serif;
+  color:var(--dorado-claro);
+  font-size:13px;
+  letter-spacing:.6px;
+  line-height:1.3;
+}
+.header-texto .sub{color:#a8d8a8;font-size:10.5px;margin-top:2px}
+.header-texto .banda{
+  color:var(--dorado-claro);
+  font-size:11px;
+  font-weight:600;
+  margin-top:3px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+
+/* ─── NAV ─── */
+.nav{
+  background:rgba(9,30,9,.85);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(200,164,21,.25);
+  padding:0 20px;
+  display:flex;gap:4px;align-items:center;
+}
+.nav-max{max-width:960px;margin:0 auto;width:100%;display:flex;gap:4px;align-items:center;}
+.nav-btn{
+  background:transparent;
+  border:none;
+  color:#a0c8a0;
+  padding:10px 16px;
+  font-size:12.5px;
+  font-weight:500;
+  cursor:pointer;
+  border-bottom:2.5px solid transparent;
+  transition:all .22s;
+  letter-spacing:.2px;
+  font-family:'Inter',sans-serif;
+}
+.nav-btn:hover{color:var(--dorado-claro)}
+.nav-btn.activo{color:var(--dorado-claro);border-bottom-color:var(--dorado)}
+.nav-admin{
+  margin-left:auto;
+  background:rgba(200,164,21,.12);
+  border:1px solid rgba(200,164,21,.35) !important;
+  border-radius:6px;
+  color:var(--dorado-claro) !important;
+  padding:7px 14px !important;
+  border-bottom:1px solid rgba(200,164,21,.35) !important;
+}
+.nav-admin:hover{background:rgba(200,164,21,.22) !important}
+.badge-admin{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;background:var(--dorado);color:var(--verde-oscuro);
+  padding:2px 8px;border-radius:20px;font-weight:700;margin-left:8px;
+}
+
+/* ─── CONTENIDO ─── */
+.contenido{max-width:960px;margin:0 auto;padding:24px 20px;}
+
+/* ─── HERO VACÍO ─── */
+.hero-vacio{
+  text-align:center;padding:60px 20px;
+}
+.nota-flotante{font-size:52px;display:block;animation:notaFlota 3s ease-in-out infinite;margin-bottom:16px}
+.hero-vacio h2{font-family:'Cinzel',serif;color:var(--verde);font-size:22px;margin-bottom:8px}
+.hero-vacio p{color:var(--texto-suave);font-size:14px}
+
+/* ─── GRID PERFILES ─── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:18px;margin-top:20px;
+}
+.tarjeta{
+  background:var(--blanco);
+  border-radius:16px;
+  border:1px solid var(--gris);
+  border-top:4px solid var(--verde);
+  padding:20px 16px 16px;
+  cursor:pointer;
+  transition:transform .22s,box-shadow .22s,border-top-color .22s;
+  animation:entradaTarjeta .5s cubic-bezier(.22,1,.36,1) both;
+  position:relative;overflow:hidden;
+}
+.tarjeta::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,164,21,.06) 0%,transparent 60%);
+  opacity:0;transition:opacity .22s;
+}
+.tarjeta:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover);border-top-color:var(--dorado)}
+.tarjeta:hover::after{opacity:1}
+.foto-wrap{width:72px;height:72px;margin:0 auto 12px;position:relative}
+.foto-circulo{
+  width:72px;height:72px;border-radius:50%;
+  object-fit:cover;border:3px solid var(--dorado);
+  display:block;background:var(--gris-claro);
+}
+.foto-placeholder{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--verde) 0%,var(--verde-claro) 100%);
+  border:3px solid var(--dorado);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;color:rgba(255,255,255,.8);
+}
+.tarjeta-nombre{font-weight:600;font-size:13.5px;color:var(--verde-oscuro);text-align:center;margin-bottom:4px;line-height:1.3}
+.tarjeta-instrumento{font-size:11.5px;color:var(--dorado);text-align:center;font-weight:600;margin-bottom:8px}
+.tarjeta-grado{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--gris-claro);border-radius:20px;
+  padding:2px 10px;font-size:10.5px;color:var(--verde);font-weight:600;
+  margin:0 auto;
+}
+
+/* ─── BUSCADOR ─── */
+.barra-busqueda{
+  display:flex;gap:10px;align-items:center;margin-bottom:4px;
+}
+.busqueda-input{
+  flex:1;padding:9px 14px 9px 38px;
+  border:1.5px solid var(--gris);border-radius:10px;
+  font-size:13px;color:var(--texto);background:var(--blanco);
+  font-family:'Inter',sans-serif;
+  transition:border-color .2s,box-shadow .2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:12px center;
+}
+.busqueda-input:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(26,107,26,.1)}
+.contador{font-size:12px;color:var(--texto-suave);font-weight:500;white-space:nowrap}
+
+/* ─── VER PERFIL ─── */
+#vista-perfil{display:none}
+.btn-volver{
+  display:inline-flex;align-items:center;gap:6px;
+  background:transparent;border:1.5px solid var(--verde);
+  color:var(--verde);border-radius:8px;
+  padding:7px 14px;font-size:12.5px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-weight:500;
+  transition:all .2s;margin-bottom:16px;
+}
+.btn-volver:hover{background:var(--verde);color:#fff}
+.perfil-card{
+  background:var(--blanco);border-radius:20px;
+  border:1.5px solid var(--gris);
+  overflow:hidden;
+  animation:scaleIn .4s cubic-bezier(.22,1,.36,1);
+  box-shadow:var(--sombra);
+}
+.perfil-cabeza{
+  background:linear-gradient(135deg,var(--verde-oscuro) 0%,var(--verde) 100%);
+  padding:28px 24px;
+  display:flex;align-items:center;gap:20px;
+  border-bottom:3px solid var(--dorado);
+  position:relative;overflow:hidden;
+}
+.perfil-cabeza::before{
+  content:'♩ ♪ ♫ ♬';
+  position:absolute;right:20px;top:10px;
+  font-size:28px;color:rgba(200,164,21,.18);
+  letter-spacing:6px;
+}
+.foto-perfil-grande{
+  width:96px;height:96px;border-radius:50%;
+  object-fit:cover;border:4px solid var(--dorado);
+  flex-shrink:0;background:var(--gris);
+  animation:brilloDorado 3s ease-in-out infinite;
+}
+.foto-perfil-ph{
+  width:96px;height:96px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+  border:4px solid var(--dorado);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:42px;color:rgba(255,255,255,.6);
+}
+.perfil-titulo h2{font-family:'Cinzel',serif;color:var(--dorado-claro);font-size:20px;line-height:1.2}
+.perfil-titulo .instrumento-h{color:#b8e8b8;font-size:14px;margin-top:4px}
+.perfil-titulo .grado-badge{
+  display:inline-block;
+  background:var(--dorado);color:var(--verde-oscuro);
+  border-radius:20px;padding:3px 12px;
+  font-size:11px;font-weight:700;margin-top:8px;
+}
+.perfil-cuerpo{padding:24px}
+.info-grid-perfil{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;
+}
+.dato{
+  background:var(--gris-claro);border-radius:10px;
+  padding:12px 14px;border-left:3px solid var(--verde);
+  transition:transform .18s;
+}
+.dato:hover{transform:translateX(3px)}
+.dato-label{font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;color:#888;font-weight:600}
+.dato-valor{font-size:14px;color:var(--texto);font-weight:600;margin-top:3px}
+.dato.full{grid-column:1/-1}
+.seccion-qr{
+  background:var(--gris-claro);border-radius:14px;
+  padding:20px;text-align:center;
+  border:1.5px dashed var(--dorado);
+}
+.seccion-qr h3{color:var(--verde);font-size:13px;font-weight:600;margin-bottom:12px}
+#qr-canvas{margin:0 auto;display:block}
+.qr-nota{font-size:11px;color:#888;margin-top:8px}
+.btn-editar-perfil{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--dorado);color:var(--verde-oscuro);
+  border:none;border-radius:8px;
+  padding:9px 18px;font-size:13px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-weight:700;
+  transition:all .2s;margin-top:16px;
+  animation:pulse 2.5s ease-in-out infinite;
+}
+.btn-editar-perfil:hover{background:var(--dorado-claro);transform:scale(1.03)}
+
+/* ─── FORMULARIO ADMIN ─── */
+#vista-admin{display:none}
+.form-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:18px;
+}
+.form-header h2{font-family:'Cinzel',serif;color:var(--verde);font-size:18px}
+.form-card{
+  background:var(--blanco);border-radius:16px;
+  border:1.5px solid var(--gris);padding:22px;
+  box-shadow:var(--sombra);
+  animation:fadeIn .4s ease both;
+}
+.seccion-form{
+  font-size:10px;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--dorado);font-weight:700;
+  padding:10px 0 6px;border-bottom:1.5px solid var(--gris);
+  margin:14px 0 12px;display:flex;align-items:center;gap:6px;
+}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .full{grid-column:1/-1}
+.fgroup{display:flex;flex-direction:column;gap:4px}
+.flabel{font-size:10.5px;font-weight:600;color:var(--verde);text-transform:uppercase;letter-spacing:.4px}
+.finput{
+  padding:9px 11px;border:1.5px solid var(--gris);border-radius:8px;
+  font-size:13px;color:var(--texto);font-family:'Inter',sans-serif;
+  background:var(--blanco);transition:border-color .2s,box-shadow .2s;
+}
+.finput:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(26,107,26,.1)}
+.fselect{
+  padding:9px 11px;border:1.5px solid var(--gris);border-radius:8px;
+  font-size:13px;color:var(--texto);font-family:'Inter',sans-serif;
+  background:var(--blanco);cursor:pointer;
+  transition:border-color .2s;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:calc(100% - 10px) center;
+  padding-right:30px;
+}
+.fselect:focus{outline:none;border-color:var(--verde)}
+
+/* Foto upload */
+.foto-drop{
+  border:2px dashed var(--dorado);border-radius:12px;
+  padding:20px;text-align:center;cursor:pointer;
+  background:var(--dorado-palido);position:relative;
+  transition:background .2s,border-color .2s;
+}
+.foto-drop:hover{background:#fef7c8;border-color:var(--verde)}
+.foto-drop input[type=file]{
+  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
+}
+.foto-preview-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.foto-preview-img{
+  width:80px;height:80px;border-radius:50%;
+  object-fit:cover;border:3px solid var(--dorado);
+}
+.foto-drop-txt{font-size:12px;color:var(--texto-suave)}
+.foto-drop-icon{font-size:32px;margin-bottom:4px}
+
+/* Botones acción */
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn-guardar{
+  background:var(--verde);color:#fff;border:none;
+  border-radius:8px;padding:10px 22px;font-size:13.5px;
+  cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+  transition:all .2s;display:flex;align-items:center;gap:6px;
+}
+.btn-guardar:hover{background:var(--verde-claro);transform:translateY(-1px)}
+.btn-guardar:active{transform:scale(.98)}
+.btn-eliminar{
+  background:transparent;color:#c0392b;border:1.5px solid #c0392b;
+  border-radius:8px;padding:10px 18px;font-size:13px;
+  cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+  transition:all .2s;display:none;
+}
+.btn-eliminar:hover{background:#c0392b;color:#fff}
+.btn-limpiar{
+  background:transparent;color:var(--texto-suave);
+  border:1.5px solid var(--gris);border-radius:8px;
+  padding:10px 16px;font-size:13px;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:all .2s;
+}
+.btn-limpiar:hover{border-color:#aaa}
+.msg-ok{
+  display:none;padding:10px 14px;background:#eafbe8;
+  border:1px solid #5cb85c;border-radius:8px;
+  color:#276227;font-size:13px;font-weight:600;
+  animation:fadeIn .3s ease;margin-top:10px;
+}
+
+/* Lista admin */
+.admin-lista{margin-top:20px}
+.admin-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:var(--blanco);
+  border-radius:10px;border:1px solid var(--gris);
+  margin-bottom:8px;transition:border-color .2s;
+  animation:slideIn .3s ease both;
+}
+.admin-item:hover{border-color:var(--dorado)}
+.admin-item-info{display:flex;flex-direction:column}
+.admin-item-nombre{font-weight:600;font-size:13px;color:var(--verde-oscuro)}
+.admin-item-sub{font-size:11px;color:#888;margin-top:1px}
+.btn-editar-mini{
+  background:var(--dorado);color:var(--verde-oscuro);border:none;
+  border-radius:6px;padding:5px 12px;font-size:12px;
+  cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+  transition:all .18s;
+}
+.btn-editar-mini:hover{background:var(--dorado-claro)}
+
+/* ─── MODAL ─── */
+.modal-bg{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.55);z-index:200;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(3px);
+}
+.modal-bg.show{display:flex}
+.modal{
+  background:var(--blanco);border-radius:20px;
+  padding:28px;width:320px;max-width:90vw;
+  border:3px solid var(--dorado);
+  animation:scaleIn .3s cubic-bezier(.22,1,.36,1);
+  text-align:center;
+}
+.modal-icon{font-size:42px;margin-bottom:12px}
+.modal h3{font-family:'Cinzel',serif;color:var(--verde);font-size:17px;margin-bottom:6px}
+.modal p{font-size:13px;color:var(--texto-suave);margin-bottom:14px}
+.modal-input{
+  width:100%;padding:10px 12px;border:1.5px solid var(--gris);border-radius:8px;
+  font-size:14px;text-align:center;letter-spacing:3px;font-family:'Inter',sans-serif;
+  margin-bottom:4px;transition:border-color .2s;
+}
+.modal-input:focus{outline:none;border-color:var(--verde)}
+.modal-error{color:#c0392b;font-size:11.5px;min-height:16px;margin-bottom:10px}
+.modal-btns{display:flex;gap:8px}
+.modal-btns .btn-guardar{flex:1;justify-content:center}
+.modal-btns .btn-limpiar{flex:1}
+
+/* Decoración notas musicales fondo */
+.notas-bg{
+  position:fixed;pointer-events:none;z-index:0;
+  top:0;left:0;width:100%;height:100%;overflow:hidden;
+}
+.nota-bg{
+  position:absolute;font-size:22px;
+  color:rgba(26,107,26,.05);
+  animation:notaFlota linear infinite;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:580px){
+  .fgrid{grid-template-columns:1fr}
+  .fgrid .full{grid-column:1}
+  .info-grid-perfil{grid-template-columns:1fr}
+  .dato.full{grid-column:1}
+  .perfil-cabeza{flex-direction:column;text-align:center}
+  .perfil-cabeza::before{display:none}
+  .header-texto h1{font-size:11px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- NOTAS MUSICALES DECORATIVAS -->
+<div class="notas-bg" aria-hidden="true" id="notas-bg"></div>
+
+<!-- ─── HEADER ─── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="escudo-wrap">
+      <svg class="escudo-svg" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo institucional">
+        <defs>
+          <linearGradient id="gVerde" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1a6b1a"/>
+            <stop offset="100%" stop-color="#0d3d0d"/>
+          </linearGradient>
+          <linearGradient id="gDorado" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0c830"/>
+            <stop offset="100%" stop-color="#c8a415"/>
+          </linearGradient>
+        </defs>
+        <!-- Forma escudo -->
+        <path d="M4,4 L60,4 L60,52 Q32,70 4,52 Z" fill="url(#gVerde)" stroke="url(#gDorado)" stroke-width="2.5"/>
+        <path d="M8,8 L56,8 L56,50 Q32,66 8,50 Z" fill="none" stroke="rgba(240,200,48,.3)" stroke-width="1"/>
+        <!-- Línea horizontal división -->
+        <line x1="8" y1="35" x2="56" y2="35" stroke="url(#gDorado)" stroke-width="1" opacity=".5"/>
+        <!-- Nota musical grande -->
+        <text x="32" y="30" text-anchor="middle" font-size="20" fill="url(#gDorado)" font-family="serif">♩</text>
+        <!-- Notas pequeñas -->
+        <text x="16" y="22" text-anchor="middle" font-size="10" fill="#c8a415" opacity=".8">♪</text>
+        <text x="48" y="22" text-anchor="middle" font-size="10" fill="#c8a415" opacity=".8">♫</text>
+        <!-- Texto MPB -->
+        <text x="32" y="50" text-anchor="middle" font-size="7" fill="#f0c830" font-weight="bold" font-family="serif" letter-spacing="2">MPB</text>
+        <!-- Corona superior -->
+        <path d="M16,6 L20,2 L24,6 L32,1 L40,6 L44,2 L48,6" fill="none" stroke="url(#gDorado)" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="header-texto">
+      <h1>Institución Educativa Misael Pastrana Borrero</h1>
+      <p class="sub">Sistema de Perfiles Profesionales</p>
+      <p class="banda">♪ Banda Marcial Institucional ♪</p>
+    </div>
+  </div>
+</header>
+
+<!-- ─── NAV ─── -->
+<nav class="nav">
+  <div class="nav-max">
+    <button class="nav-btn activo" id="nav-perfiles" onclick="irA('lista')">Perfiles</button>
+    <button class="nav-btn" id="nav-ver" onclick="irA('ver')" style="display:none">Ver perfil</button>
+    <button class="nav-btn nav-admin" id="nav-admin-btn" onclick="pedirAdmin()">
+      🔐 Administrar
+    </button>
+    <span class="badge-admin" id="badge-admin" style="display:none">● Admin activo</span>
+  </div>
+</nav>
+
+<!-- ─── VISTAS ─── -->
+<div class="contenido">
+
+  <!-- VISTA LISTA -->
+  <div id="vista-lista">
+    <div class="barra-busqueda animate-in">
+      <input class="busqueda-input" type="text" placeholder="Buscar integrante, instrumento..." id="buscador" oninput="filtrar()">
+      <span class="contador" id="contador"></span>
+    </div>
+    <div id="grid-perfiles" class="grid"></div>
+    <div id="estado-vacio" style="display:none">
+      <div class="hero-vacio animate-in">
+        <span class="nota-flotante">🎵</span>
+        <h2>Banda Marcial MPB</h2>
+        <p>No hay perfiles registrados aún.<br>El administrador puede agregar integrantes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA PERFIL INDIVIDUAL -->
+  <div id="vista-perfil" class="animate-in">
+    <button class="btn-volver" onclick="irA('lista')">← Volver</button>
+    <div class="perfil-card" id="detalle-perfil"></div>
+  </div>
+
+  <!-- VISTA ADMIN -->
+  <div id="vista-admin" class="animate-in">
+    <div class="form-header">
+      <h2 id="form-titulo">Nuevo integrante</h2>
+      <button class="btn-volver" onclick="irA('lista')">← Salir</button>
+    </div>
+    <div class="form-card">
+      <!-- FOTO -->
+      <div class="seccion-form">📷 Foto</div>
+      <div class="foto-drop" id="foto-drop">
+        <input type="file" accept="image/*" id="foto-input" onchange="cargarFoto(this)">
+        <div id="foto-placeholder" class="foto-drop-icon">
+          <div>📸</div>
+          <div class="foto-drop-txt">Toca aquí para cargar la foto del integrante</div>
+        </div>
+        <div id="foto-preview-wrap" class="foto-preview-wrap" style="display:none">
+          <img id="foto-preview" class="foto-preview-img" alt="Vista previa">
+          <div class="foto-drop-txt">Toca para cambiar la foto</div>
+        </div>
+      </div>
+
+      <!-- DATOS PERSONALES -->
+      <div class="seccion-form">👤 Datos personales</div>
+      <div class="fgrid">
+        <div class="fgroup full">
+          <label class="flabel">Nombre completo *</label>
+          <input type="text" class="finput" id="f-nombre" placeholder="Ej: Juan Carlos Pérez López">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Número de documento</label>
+          <input type="text" class="finput" id="f-documento" placeholder="Ej: 1001234567">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Instrumento *</label>
+          <input type="text" class="finput" id="f-instrumento" placeholder="Ej: Trompeta, Redoblante...">
+        </div>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="seccion-form">📞 Contacto</div>
+      <div class="fgrid">
+        <div class="fgroup">
+          <label class="flabel">Teléfono del integrante</label>
+          <input type="tel" class="finput" id="f-tel-propio" placeholder="Ej: 311 234 5678">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Teléfono acudiente / padre</label>
+          <input type="tel" class="finput" id="f-tel-padre" placeholder="Ej: 314 567 8901">
+        </div>
+      </div>
+
+      <!-- ACADÉMICO -->
+      <div class="seccion-form">🎓 Información académica</div>
+      <div class="fgrid">
+        <div class="fgroup">
+          <label class="flabel">Grado</label>
+          <select class="fselect" id="f-grado">
+            <option value="">Seleccionar...</option>
+            <option>5°</option><option>6°</option><option>7°</option>
+            <option>8°</option><option>9°</option><option>10°</option>
+            <option>11°</option><option>Egresado</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Grupo (A, B, C, D)</label>
+          <select class="fselect" id="f-grupo">
+            <option value="">Seleccionar...</option>
+            <option>A</option><option>B</option><option>C</option><option>D</option>
+          </select>
+        </div>
+        <div class="fgroup full">
+          <label class="flabel">Hasta qué marcha domina</label>
+          <input type="text" class="finput" id="f-marcha" placeholder="Ej: Marcha 5, Himno Nacional, Marcha de Honor...">
+        </div>
+      </div>
+
+      <!-- ACCIONES -->
+      <div class="acciones">
+        <button class="btn-guardar" onclick="guardarPerfil()">💾 Guardar perfil</button>
+        <button class="btn-eliminar" id="btn-eliminar" onclick="eliminarPerfil()">🗑 Eliminar</button>
+        <button class="btn-limpiar" onclick="limpiarForm()">Limpiar</button>
+      </div>
+      <div class="msg-ok" id="msg-ok"></div>
+    </div>
+
+    <!-- LISTA ADMIN -->
+    <div class="admin-lista">
+      <div class="seccion-form" style="margin-top:24px">📋 Perfiles guardados</div>
+      <div id="admin-lista-items"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL CONTRASEÑA -->
+<div class="modal-bg" id="modal-pass">
+  <div class="modal">
+    <div class="modal-icon">🔐</div>
+    <h3>Acceso admin</h3>
+    <p>Ingresa la contraseña para editar y crear perfiles</p>
+    <input class="modal-input" type="password" id="input-pass" placeholder="••••••••"
+      onkeydown="if(event.key==='Enter')verificar()">
+    <div class="modal-error" id="pass-error"></div>
+    <div class="modal-btns">
+      <button class="btn-guardar" onclick="verificar()">Ingresar</button>
+      <button class="btn-limpiar" onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL QR GRANDE -->
+<div class="modal-bg" id="modal-qr">
+  <div class="modal">
+    <div class="modal-icon">📲</div>
+    <h3 id="qr-titulo">Código QR</h3>
+    <div id="qr-grande" style="margin:12px auto;width:fit-content"></div>
+    <p style="font-size:11px;color:#888;margin-top:8px">Escanea para ver el perfil completo</p>
+    <button class="btn-limpiar" onclick="document.getElementById('modal-qr').classList.remove('show')" style="width:100%;margin-top:12px">Cerrar</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  DATOS — localStorage (persiste para siempre)
+// ═══════════════════════════════════════════════
+const KEY = 'mpb_banda_perfiles_v2';
+const PASS = 'banda2024';
+
+let perfiles = {};
+let adminActivo = false;
+let editandoId = null;
+let fotoB64 = null;
+
+function cargarStorage(){
+  try{
+    const d = localStorage.getItem(KEY);
+    if(d) perfiles = JSON.parse(d);
+  }catch(e){perfiles={};}
+}
+function guardarStorage(){
+  try{ localStorage.setItem(KEY, JSON.stringify(perfiles)); }
+  catch(e){ alert('Error al guardar: '+e.message); }
+}
+
+// ═══════════════════════════════════════════════
+//  NOTAS DECORATIVAS
+// ═══════════════════════════════════════════════
+function crearNotas(){
+  const c = document.getElementById('notas-bg');
+  const notas = ['♩','♪','♫','♬','🎵','🎶'];
+  for(let i=0;i<14;i++){
+    const n = document.createElement('span');
+    n.className='nota-bg';
+    n.textContent = notas[i%notas.length];
+    n.style.left = (Math.random()*98)+'%';
+    n.style.top = (Math.random()*90)+'%';
+    n.style.fontSize = (16+Math.random()*20)+'px';
+    n.style.animationDuration = (4+Math.random()*6)+'s';
+    n.style.animationDelay = (Math.random()*4)+'s';
+    c.appendChild(n);
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  NAVEGACIÓN
+// ═══════════════════════════════════════════════
+function irA(vista){
+  ['lista','perfil','admin'].forEach(v=>{
+    const el = document.getElementById('vista-'+v);
+    if(el) el.style.display='none';
+  });
+  document.getElementById('vista-'+vista).style.display='block';
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('activo'));
+  if(vista==='lista'){
+    document.getElementById('nav-perfiles').classList.add('activo');
+    renderLista();
+  } else if(vista==='perfil'){
+    document.getElementById('nav-ver').style.display='inline-block';
+    document.getElementById('nav-ver').classList.add('activo');
+  } else if(vista==='admin'){
+    renderAdminLista();
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER LISTA
+// ═══════════════════════════════════════════════
+function renderLista(filtro=''){
+  const grid = document.getElementById('grid-perfiles');
+  const vacio = document.getElementById('estado-vacio');
+  const ids = Object.keys(perfiles).filter(id=>{
+    if(!filtro) return true;
+    const p = perfiles[id];
+    const txt = (p.nombre+p.instrumento+p.grado+p.grupo+p.marcha).toLowerCase();
+    return txt.includes(filtro.toLowerCase());
+  });
+  document.getElementById('contador').textContent =
+    ids.length ? ids.length+' integrante'+(ids.length!==1?'s':'') : '';
+  if(!ids.length){
+    grid.innerHTML='';
+    vacio.style.display = Object.keys(perfiles).length===0 ? 'block':'';
+    if(Object.keys(perfiles).length>0){
+      grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:30px;color:#888;font-size:13px">Sin resultados para "${filtro}"</div>`;
+    }
+    return;
+  }
+  vacio.style.display='none';
+  grid.innerHTML = ids.map((id,i)=>{
+    const p = perfiles[id];
+    const fotoHTML = p.foto
+      ? `<img src="${p.foto}" class="foto-circulo" alt="Foto ${p.nombre}">`
+      : `<div class="foto-placeholder">🎵</div>`;
+    const grado = [p.grado, p.grupo].filter(Boolean).join(' ');
+    return `<div class="tarjeta" onclick="verPerfil('${id}')" style="animation-delay:${i*0.06}s" role="button" tabindex="0"
+      onkeydown="if(event.key==='Enter')verPerfil('${id}')">
+      <div class="foto-wrap">${fotoHTML}</div>
+      <div class="tarjeta-nombre">${p.nombre||'Sin nombre'}</div>
+      <div class="tarjeta-instrumento">${p.instrumento||'—'}</div>
+      <div style="text-align:center"><span class="tarjeta-grado">${grado||'—'}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function filtrar(){
+  renderLista(document.getElementById('buscador').value);
+}
+
+// ═══════════════════════════════════════════════
+//  VER PERFIL
+// ═══════════════════════════════════════════════
+function verPerfil(id){
+  const p = perfiles[id];
+  if(!p) return;
+  const fotoHTML = p.foto
+    ? `<img src="${p.foto}" class="foto-perfil-grande" alt="Foto">`
+    : `<div class="foto-perfil-ph">🎵</div>`;
+  const grado = [p.grado, p.grupo].filter(Boolean).join(' ');
+  document.getElementById('detalle-perfil').innerHTML = `
+    <div class="perfil-cabeza">
+      ${fotoHTML}
+      <div class="perfil-titulo">
+        <h2>${p.nombre||'Sin nombre'}</h2>
+        <div class="instrumento-h">🎵 ${p.instrumento||'—'}</div>
+        ${grado?`<span class="grado-badge">${grado}</span>`:''}
+      </div>
+    </div>
+    <div class="perfil-cuerpo">
+      <div class="info-grid-perfil">
+        <div class="dato"><div class="dato-label">Instrumento</div><div class="dato-valor">${p.instrumento||'—'}</div></div>
+        <div class="dato"><div class="dato-label">Grado y grupo</div><div class="dato-valor">${grado||'—'}</div></div>
+        <div class="dato"><div class="dato-label">📱 Teléfono integrante</div><div class="dato-valor">${p.telPropio||'—'}</div></div>
+        <div class="dato"><div class="dato-label">📞 Teléfono acudiente</div><div class="dato-valor">${p.telPadre||'—'}</div></div>
+        <div class="dato full"><div class="dato-label">🥁 Marchas que domina</div><div class="dato-valor">${p.marcha||'—'}</div></div>
+        <div class="dato full"><div class="dato-label">🪪 Documento de identidad</div><div class="dato-valor">${p.documento||'—'}</div></div>
+        ${p.fechaRegistro?`<div class="dato full"><div class="dato-label">📅 Fecha de registro</div><div class="dato-valor">${p.fechaRegistro}</div></div>`:''}
+      </div>
+      <div class="seccion-qr">
+        <h3>📲 Código QR de este perfil</h3>
+        <canvas id="qr-canvas-perfil"></canvas>
+        <p class="qr-nota">Escanea para ver este perfil en cualquier dispositivo</p>
+        <button class="btn-limpiar" onclick="ampliarQR('${id}')" style="margin-top:8px;font-size:12px">🔍 Ver QR grande</button>
+      </div>
+      ${adminActivo?`<div style="text-align:center"><button class="btn-editar-perfil" onclick="editarPerfil('${id}')">✏️ Editar perfil</button></div>`:''}
+    </div>
+  `;
+  irA('perfil');
+  setTimeout(()=>dibujarQR('qr-canvas-perfil', id, 140), 200);
+}
+
+// ═══════════════════════════════════════════════
+//  QR — Canvas nativo (no depende de librerías)
+// ═══════════════════════════════════════════════
+function dibujarQR(canvasId, id, size){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  // QR simple con datos del perfil codificados en URL de datos
+  const p = perfiles[id];
+  const data = `BANDA MPB\nNombre: ${p.nombre}\nInstrumento: ${p.instrumento}\nGrado: ${[p.grado,p.grupo].filter(Boolean).join(' ')}\nTel: ${p.telPropio}\nDoc: ${p.documento}`;
+  // Dibujar QR via API pública
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(data)}&color=1a6b1a&bgcolor=ffffff`;
+  const img = new Image();
+  img.crossOrigin='anonymous';
+  img.onload=()=>{ctx.drawImage(img,0,0,size,size)};
+  img.onerror=()=>{
+    // Fallback: dibujar patrón visual simple
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,size,size);
+    ctx.fillStyle='#1a6b1a';
+    ctx.font='bold 11px monospace';
+    ctx.textAlign='center';
+    ctx.fillText('QR - BANDA MPB',size/2,size/2-10);
+    ctx.fillText(p.nombre,size/2,size/2+10);
+    ctx.strokeStyle='#c8a415';ctx.lineWidth=3;
+    ctx.strokeRect(3,3,size-6,size-6);
+  };
+  img.src=qrUrl;
+}
+
+function ampliarQR(id){
+  const p = perfiles[id];
+  document.getElementById('qr-titulo').textContent = 'QR – '+p.nombre;
+  const cont = document.getElementById('qr-grande');
+  cont.innerHTML='';
+  const canvas = document.createElement('canvas');
+  canvas.id='qr-grande-canvas';
+  cont.appendChild(canvas);
+  document.getElementById('modal-qr').classList.add('show');
+  setTimeout(()=>dibujarQR('qr-grande-canvas', id, 220), 100);
+}
+
+// ═══════════════════════════════════════════════
+//  ADMIN
+// ═══════════════════════════════════════════════
+function pedirAdmin(){
+  if(adminActivo){ irA('admin'); return; }
+  document.getElementById('modal-pass').classList.add('show');
+  setTimeout(()=>document.getElementById('input-pass').focus(),100);
+}
+function verificar(){
+  const v = document.getElementById('input-pass').value;
+  if(v===PASS){
+    adminActivo=true;
+    document.getElementById('modal-pass').classList.remove('show');
+    document.getElementById('input-pass').value='';
+    document.getElementById('pass-error').textContent='';
+    document.getElementById('badge-admin').style.display='inline-flex';
+    irA('admin'); limpiarForm();
+  } else {
+    document.getElementById('pass-error').textContent='Contraseña incorrecta. Inténtalo de nuevo.';
+    document.getElementById('input-pass').select();
+  }
+}
+function cerrarModal(){
+  document.getElementById('modal-pass').classList.remove('show');
+  document.getElementById('input-pass').value='';
+  document.getElementById('pass-error').textContent='';
+}
+
+// ═══════════════════════════════════════════════
+//  FOTO
+// ═══════════════════════════════════════════════
+function cargarFoto(input){
+  const f = input.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload=e=>{
+    fotoB64=e.target.result;
+    document.getElementById('foto-preview').src=fotoB64;
+    document.getElementById('foto-placeholder').style.display='none';
+    document.getElementById('foto-preview-wrap').style.display='flex';
+  };
+  r.readAsDataURL(f);
+}
+
+// ═══════════════════════════════════════════════
+//  CRUD PERFILES
+// ═══════════════════════════════════════════════
+function guardarPerfil(){
+  const nombre = document.getElementById('f-nombre').value.trim();
+  if(!nombre){ alert('El nombre es obligatorio'); return; }
+  const id = editandoId || ('p'+Date.now());
+  const anterior = perfiles[id]||{};
+  perfiles[id]={
+    nombre,
+    instrumento: document.getElementById('f-instrumento').value.trim(),
+    documento:   document.getElementById('f-documento').value.trim(),
+    telPropio:   document.getElementById('f-tel-propio').value.trim(),
+    telPadre:    document.getElementById('f-tel-padre').value.trim(),
+    marcha:      document.getElementById('f-marcha').value.trim(),
+    grado:       document.getElementById('f-grado').value,
+    grupo:       document.getElementById('f-grupo').value,
+    foto:        fotoB64 || anterior.foto || null,
+    fechaRegistro: anterior.fechaRegistro || new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'}),
+  };
+  guardarStorage();
+  const msg=document.getElementById('msg-ok');
+  msg.textContent='✅ Perfil guardado correctamente';
+  msg.style.display='block';
+  setTimeout(()=>{msg.style.display='none';},3500);
+  limpiarForm();
+  renderAdminLista();
+}
+
+function eliminarPerfil(){
+  if(!editandoId) return;
+  const nombre = perfiles[editandoId]?.nombre||'este perfil';
+  if(!confirm(`¿Eliminar el perfil de ${nombre}? Esta acción no se puede deshacer.`)) return;
+  delete perfiles[editandoId];
+  guardarStorage();
+  limpiarForm();
+  renderAdminLista();
+}
+
+function editarPerfil(id){
+  const p = perfiles[id]; if(!p) return;
+  editandoId=id;
+  document.getElementById('f-nombre').value     = p.nombre||'';
+  document.getElementById('f-instrumento').value= p.instrumento||'';
+  document.getElementById('f-documento').value  = p.documento||'';
+  document.getElementById('f-tel-propio').value = p.telPropio||'';
+  document.getElementById('f-tel-padre').value  = p.telPadre||'';
+  document.getElementById('f-marcha').value     = p.marcha||'';
+  document.getElementById('f-grado').value      = p.grado||'';
+  document.getElementById('f-grupo').value      = p.grupo||'';
+  fotoB64 = p.foto||null;
+  if(p.foto){
+    document.getElementById('foto-preview').src=p.foto;
+    document.getElementById('foto-placeholder').style.display='none';
+    document.getElementById('foto-preview-wrap').style.display='flex';
+  } else {
+    document.getElementById('foto-placeholder').style.display='block';
+    document.getElementById('foto-preview-wrap').style.display='none';
+  }
+  document.getElementById('form-titulo').textContent='Editando: '+p.nombre;
+  document.getElementById('btn-eliminar').style.display='inline-block';
+  irA('admin');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function limpiarForm(){
+  editandoId=null; fotoB64=null;
+  ['f-nombre','f-instrumento','f-documento','f-tel-propio','f-tel-padre','f-marcha'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+  document.getElementById('f-grado').value='';
+  document.getElementById('f-grupo').value='';
+  document.getElementById('foto-placeholder').style.display='block';
+  document.getElementById('foto-preview-wrap').style.display='none';
+  document.getElementById('form-titulo').textContent='Nuevo integrante';
+  document.getElementById('btn-eliminar').style.display='none';
+}
+
+function renderAdminLista(){
+  const div = document.getElementById('admin-lista-items');
+  const ids = Object.keys(perfiles);
+  if(!ids.length){
+    div.innerHTML='<p style="color:#aaa;font-size:13px;text-align:center;padding:16px">Aún no hay perfiles registrados</p>';
+    return;
+  }
+  div.innerHTML = ids.map((id,i)=>{
+    const p = perfiles[id];
+    const grado=[p.grado,p.grupo].filter(Boolean).join(' ');
+    return `<div class="admin-item" style="animation-delay:${i*0.05}s">
+      <div class="admin-item-info">
+        <span class="admin-item-nombre">${p.nombre}</span>
+        <span class="admin-item-sub">${p.instrumento||''}${grado?' · '+grado:''}</span>
+      </div>
+      <button class="btn-editar-mini" onclick="editarPerfil('${id}')">Editar</button>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+//  INICIO
+// ═══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  cargarStorage();
+  crearNotas();
+  irA('lista');
+  // Cerrar modales con Escape
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal-bg.show').forEach(m=>m.classList.remove('show'));
+    }
+  });
+});
+</script>
+</body>
+</html>
